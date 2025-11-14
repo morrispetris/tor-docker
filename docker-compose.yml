@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  tor:
+    build: .
+    container_name: tor-proxy
+    restart: unless-stopped
+    ports:
+      - "9050:9050"
+    environment:
+      # Example: choose NO exit nodes + strict = always use these
+      TOR_ARGS: |
+        SocksPort 0.0.0.0:9050
+        ExitNodes {no}
+        StrictNodes 1
+        ClientOnly 1
+    command: ["tor"]
